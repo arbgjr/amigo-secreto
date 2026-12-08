@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amigo Secreto</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>🎁 Amigo Secreto</h1>
+      <p class="sub">3 sorteios — tema livre, livros e inicial do nome. Ninguém tira a mesma pessoa duas vezes, e nem a organizadora vê quem tirou quem.</p>
+    </header>
+
+    <nav role="tablist" aria-label="Etapas">
+      <button role="tab" id="tab-register" aria-controls="panel-register" aria-selected="true">1. Cadastrar</button>
+      <button role="tab" id="tab-draw" aria-controls="panel-draw" aria-selected="false">2. Sortear</button>
+      <button role="tab" id="tab-reveal" aria-controls="panel-reveal" aria-selected="false">3. Ver resultado</button>
+    </nav>
+
+    <section role="tabpanel" id="panel-register" aria-labelledby="tab-register">
+      <h2>Cadastro (cada pessoa faz o seu)</h2>
+      <p>Escolha uma senha <strong>que só você saiba</strong>. Você vai gerar um código e mandá-lo para a organizadora. O código não revela sua senha. Guarde a senha: sem ela ninguém consegue abrir seu resultado.</p>
+      <form id="register-form" autocomplete="off">
+        <label>Seu nome <input id="register-name" maxlength="30" required></label>
+        <label>Sua senha (mín. 8 caracteres)
+          <input id="register-password" type="password" minlength="8" required autocomplete="new-password">
+        </label>
+        <button type="submit" id="register-submit">Gerar meu código</button>
+      </form>
+      <div id="register-output" hidden>
+        <label>Copie este código e envie para a organizadora
+          <textarea id="register-code" readonly rows="5"></textarea>
+        </label>
+        <button type="button" class="secondary" data-copy="register-code">Copiar código</button>
+      </div>
+      <p class="error" id="register-error" role="alert"></p>
+    </section>
+
+    <section role="tabpanel" id="panel-draw" aria-labelledby="tab-draw" hidden>
+      <h2>Sorteio (organizadora)</h2>
+      <p id="draw-existing" class="warning" hidden>⚠️ Já existe um sorteio publicado em <code>data/resultado.json</code>. Sortear de novo gera um resultado diferente e invalida o anterior — só faça isso se todos concordarem.</p>
+      <p>Cole os códigos recebidos, <strong>um por linha</strong>. São necessárias pelo menos 4 pessoas (você incluída).</p>
+      <label>Códigos dos participantes
+        <textarea id="draw-codes" rows="7" spellcheck="false"></textarea>
+      </label>
+      <p id="draw-names" class="muted"></p>
+      <button type="button" id="draw-submit">Sortear os 3 temas</button>
+      <p class="error" id="draw-error" role="alert"></p>
+      <div id="draw-output" hidden>
+        <p class="success">✅ Sorteio feito! Você <strong>não</strong> vê quem tirou quem. Agora publique o resultado:</p>
+        <ol>
+          <li>Copie o conteúdo abaixo (ou baixe o arquivo).</li>
+          <li>Substitua o conteúdo de <code>data/resultado.json</code> no repositório e faça o commit.</li>
+          <li>Avise o grupo: em 1–2 minutos cada um abre a aba “3. Ver resultado”.</li>
+        </ol>
+        <textarea id="draw-result" readonly rows="6" spellcheck="false"></textarea>
+        <div class="row">
+          <button type="button" class="secondary" data-copy="draw-result">Copiar</button>
+          <button type="button" class="secondary" id="draw-download">Baixar resultado.json</button>
+        </div>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="panel-reveal" aria-labelledby="tab-reveal" hidden>
+      <h2>Ver meu resultado</h2>
+      <p id="reveal-status" class="muted">Carregando sorteio…</p>
+      <form id="reveal-form" autocomplete="off" hidden>
+        <label>Quem é você?
+          <select id="reveal-name" required></select>
+        </label>
+        <label>Sua senha
+          <input id="reveal-password" type="password" required autocomplete="current-password">
+        </label>
+        <button type="submit" id="reveal-submit">Abrir meu resultado</button>
+      </form>
+      <p class="error" id="reveal-error" role="alert"></p>
+      <div id="reveal-output" hidden>
+        <p class="budget" id="reveal-budget"></p>
+        <ul class="cards" id="reveal-cards"></ul>
+        <p class="muted">🤫 Não conte para ninguém quem você tirou!</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
